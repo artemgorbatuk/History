@@ -1,0 +1,47 @@
+.app-person-list {
+  padding: 1rem;
+}
+
+.app-loading,
+.app-error,
+.app-empty {
+  text-align: center;
+  padding: 2rem;
+}
+
+.app-loading-text,
+.app-empty-text {
+  margin: 0;
+  color: #6c757d;
+  font-size: 1.1rem;
+}
+
+.app-error-text {
+  margin: 0;
+  color: #dc3545;
+  font-size: 1.1rem;
+}
+
+.app-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.app-table-header {
+  background-color: #f8f9fa;
+}
+
+.app-table-row {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.app-table-row:hover {
+  background-color: #f8f9fa;
+}
+
+.app-table-cell {
+  padding: 0.75rem;
+  text-align: left;
+  vertical-align: middle;
+}

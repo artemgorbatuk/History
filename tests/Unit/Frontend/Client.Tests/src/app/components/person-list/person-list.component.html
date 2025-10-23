@@ -1,0 +1,34 @@
+<div class="app-person-list">
+  <div class="app-loading" *ngIf="isLoading">
+    <p class="app-loading-text">Загрузка...</p>
+  </div>
+
+  <div class="app-error" *ngIf="error">
+    <p class="app-error-text">{{ error }}</p>
+  </div>
+
+  <div class="app-empty" *ngIf="!isLoading && !error && persons.length === 0">
+    <p class="app-empty-text">Нет данных</p>
+  </div>
+
+  <table class="app-table" *ngIf="!isLoading && !error && persons.length > 0">
+    <thead>
+      <tr class="app-table-header">
+        <th>Имя</th>
+        <th>Email</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let person of persons" class="app-table-row">
+        <td>{{ person.name }}</td>
+        <td>{{ person.email }}</td>
+        <td>
+          <button (click)="navigateToInfo(person.id)">Просмотр</button>
+          <button (click)="navigateToUpdate(person.id)">Редактировать</button>
+          <button (click)="navigateToDelete(person.id)">Удалить</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

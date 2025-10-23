@@ -1,0 +1,900 @@
+/* ===== СОВРЕМЕННАЯ ТИПОГРАФИКА ===== */
+
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  line-height: 1.7;
+  color: var(--app-text-primary);
+  background: var(--app-bg-light);
+  font-size: 16px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ===== СОВРЕМЕННЫЕ ЗАГОЛОВКИ ===== */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--app-space-lg) 0;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--app-text-primary);
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  background: var(--app-primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h4 {
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+h5 {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+h6 {
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--app-text-muted);
+}
+
+/* ===== СОВРЕМЕННЫЕ ПАРАГРАФЫ ===== */
+p {
+  margin: 0 0 var(--app-space-lg) 0;
+  color: var(--app-text-primary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== СОВРЕМЕННЫЕ ССЫЛКИ ===== */
+a {
+  color: var(--app-primary);
+  text-decoration: none;
+  transition: var(--app-transition);
+  position: relative;
+  font-weight: 500;
+}
+
+a:hover {
+  color: var(--app-primary-hover);
+  text-decoration: none;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: var(--app-primary-gradient);
+  transition: var(--app-transition);
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+a:focus {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+  border-radius: var(--app-radius-sm);
+}
+
+/* ===== СОВРЕМЕННЫЕ СПИСКИ ===== */
+ul, ol {
+  margin: 0 0 var(--app-space-lg) 0;
+  padding-left: var(--app-space-xl);
+}
+
+li {
+  margin-bottom: var(--app-space-sm);
+  line-height: 1.6;
+}
+
+ul {
+  list-style-type: none;
+}
+
+ul li::before {
+  content: '•';
+  color: var(--app-primary);
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+ol {
+  counter-reset: item;
+}
+
+ol li {
+  counter-increment: item;
+}
+
+ol li::before {
+  content: counter(item) '.';
+  color: var(--app-primary);
+  font-weight: 600;
+  display: inline-block;
+  width: 1.5em;
+  margin-left: -1.5em;
+}
+
+/* ===== СОВРЕМЕННЫЙ КОД ===== */
+code {
+  background: var(--app-bg-secondary);
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--app-radius-sm);
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', 'Monaco', monospace;
+  font-size: 0.875rem;
+  color: var(--app-text-primary);
+  border: 1px solid var(--app-border-light);
+  font-weight: 500;
+}
+
+pre {
+  background: var(--app-bg-secondary);
+  padding: var(--app-space-lg);
+  border-radius: var(--app-radius-lg);
+  overflow-x: auto;
+  margin: 0 0 var(--app-space-lg) 0;
+  border: 1px solid var(--app-border-light);
+  box-shadow: var(--app-shadow-sm);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  border: none;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ===== СОВРЕМЕННЫЕ ЦИТАТЫ ===== */
+blockquote {
+  margin: 0 0 var(--app-space-lg) 0;
+  padding: var(--app-space-lg) var(--app-space-xl);
+  border-left: 4px solid var(--app-primary);
+  background: var(--app-bg-secondary);
+  border-radius: 0 var(--app-radius-lg) var(--app-radius-lg) 0;
+  font-style: italic;
+  color: var(--app-text-secondary);
+  position: relative;
+  box-shadow: var(--app-shadow-sm);
+}
+
+blockquote::before {
+  content: '"';
+  font-size: 4rem;
+  color: var(--app-primary);
+  position: absolute;
+  top: -0.5rem;
+  left: var(--app-space-lg);
+  opacity: 0.3;
+  font-family: serif;
+}
+
+/* ===== СОВРЕМЕННЫЕ РАЗДЕЛИТЕЛИ ===== */
+hr {
+  border: none;
+  height: 2px;
+  background: var(--app-primary-gradient);
+  margin: var(--app-space-2xl) 0;
+  border-radius: var(--app-radius-full);
+  opacity: 0.3;
+}
+
+/* ===== СОВРЕМЕННЫЙ МАЛЕНЬКИЙ ТЕКСТ ===== */
+small {
+  font-size: 0.875rem;
+  color: var(--app-text-muted);
+  font-weight: 500;
+}
+
+/* ===== СОВРЕМЕННЫЙ ВЫДЕЛЕННЫЙ ТЕКСТ ===== */
+strong, b {
+  font-weight: 700;
+  color: var(--app-text-primary);
+}
+
+em, i {
+  font-style: italic;
+  color: var(--app-text-accent);
+}
+
+/* ===== СОВРЕМЕННЫЙ ЗАЧЕРКНУТЫЙ ТЕКСТ ===== */
+del, s {
+  text-decoration: line-through;
+  color: var(--app-text-muted);
+  opacity: 0.7;
+}
+
+/* ===== СОВРЕМЕННЫЙ ПОДЧЕРКНУТЫЙ ТЕКСТ ===== */
+u {
+  text-decoration: underline;
+  text-decoration-color: var(--app-primary);
+  text-underline-offset: 2px;
+}
+
+/* ===== СОВРЕМЕННЫЙ МАРКИРОВАННЫЙ ТЕКСТ ===== */
+mark {
+  background: var(--app-warning-gradient);
+  color: var(--app-text-white);
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--app-radius-sm);
+  font-weight: 600;
+  box-shadow: var(--app-shadow-xs);
+}
+
+/* ===== ДОПОЛНИТЕЛЬНЫЕ ТИПОГРАФИЧЕСКИЕ УТИЛИТЫ ===== */
+.text-gradient {
+  background: var(--app-primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', 'Monaco', monospace;
+}
+
+.font-serif {
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.font-sans {
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+}
+
+/* ===== ПРЕМИУМ ТИПОГРАФИЧЕСКАЯ СИСТЕМА 2025 ===== */
+
+/* Нестандартные шрифты для заголовков */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+/* ===== ТИПОГРАФИЧЕСКАЯ ИЕРАРХИЯ ===== */
+:root {
+  /* Размеры шрифтов */
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+  --font-size-5xl: 3rem;      /* 48px */
+  --font-size-6xl: 3.75rem;   /* 60px */
+  --font-size-7xl: 4.5rem;    /* 72px */
+  --font-size-8xl: 6rem;      /* 96px */
+  --font-size-9xl: 8rem;      /* 128px */
+  
+  /* Межстрочные интервалы */
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+  
+  /* Межбуквенные интервалы */
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+  
+  /* Веса шрифтов */
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+}
+
+/* ===== ЭКСПЕРИМЕНТАЛЬНАЯ ТИПОГРАФИКА ===== */
+
+/* Экспериментальные заголовки */
+.experimental-title {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, 
+    var(--app-future-dusk) 0%, 
+    var(--app-historical-gold) 50%, 
+    var(--app-future-dusk-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.experimental-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: var(--app-historical-gold);
+  border-radius: 2px;
+}
+
+/* Экспериментальный подзаголовок */
+.experimental-subtitle {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  color: var(--app-text-secondary);
+  position: relative;
+  padding-left: 20px;
+}
+
+.experimental-subtitle::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--app-historical-gold);
+  font-size: 1.2em;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Экспериментальный текст */
+.experimental-text {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.8;
+  color: var(--app-text-primary);
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+}
+
+/* Экспериментальные акценты */
+.experimental-accent {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 0.9em;
+  color: var(--app-future-dusk);
+  background: var(--app-glass-bg-weak);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--app-glass-border);
+  backdrop-filter: var(--app-blur-sm);
+  -webkit-backdrop-filter: var(--app-blur-sm);
+}
+
+/* Экспериментальные цитаты */
+.experimental-quote {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-style: italic;
+  font-size: 1.2em;
+  line-height: 1.6;
+  color: var(--app-text-primary);
+  position: relative;
+  padding: 20px 0 20px 40px;
+  border-left: 4px solid var(--app-historical-gold);
+  background: var(--app-glass-bg-weak);
+  border-radius: 0 8px 8px 0;
+  backdrop-filter: var(--app-blur-sm);
+  -webkit-backdrop-filter: var(--app-blur-sm);
+}
+
+.experimental-quote::before {
+  content: '"';
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  font-size: 3em;
+  color: var(--app-historical-gold);
+  opacity: 0.3;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Экспериментальные списки */
+.experimental-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.experimental-list li {
+  position: relative;
+  padding: 8px 0 8px 30px;
+  margin-bottom: 8px;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--app-text-primary);
+}
+
+.experimental-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  color: var(--app-future-dusk);
+  font-weight: 600;
+  font-size: 1.2em;
+  transition: var(--app-transition);
+}
+
+.experimental-list li:hover::before {
+  color: var(--app-historical-gold);
+  transform: translateX(5px);
+}
+
+/* Экспериментальные кнопки с типографикой */
+.experimental-button {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  position: relative;
+  overflow: hidden;
+}
+
+.experimental-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.2) 50%, 
+    transparent 100%);
+  transition: left 0.5s ease;
+}
+
+.experimental-button:hover::before {
+  left: 100%;
+}
+
+/* Экспериментальные анимации текста */
+@keyframes textGlow {
+  0%, 100% { 
+    text-shadow: 0 0 5px var(--app-future-dusk);
+  }
+  50% { 
+    text-shadow: 0 0 20px var(--app-historical-gold), 0 0 30px var(--app-future-dusk);
+  }
+}
+
+.experimental-glow {
+  animation: textGlow 3s ease-in-out infinite;
+}
+
+@keyframes textFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.experimental-float {
+  animation: textFloat 4s ease-in-out infinite;
+}
+
+/* Экспериментальные размеры */
+.experimental-huge {
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.experimental-large {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.experimental-medium {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Экспериментальные эффекты */
+.experimental-shadow {
+  text-shadow: 
+    2px 2px 0 var(--app-future-dusk),
+    4px 4px 0 var(--app-historical-gold),
+    6px 6px 0 var(--app-future-dusk-light);
+}
+
+.experimental-outline {
+  -webkit-text-stroke: 2px var(--app-future-dusk);
+  -webkit-text-fill-color: transparent;
+  text-stroke: 2px var(--app-future-dusk);
+  text-fill-color: transparent;
+}
+
+/* Экспериментальные интервалы */
+.experimental-tight {
+  letter-spacing: -0.05em;
+  word-spacing: -0.1em;
+}
+
+.experimental-wide {
+  letter-spacing: 0.1em;
+  word-spacing: 0.2em;
+}
+
+.experimental-spaced {
+  letter-spacing: 0.05em;
+  word-spacing: 0.1em;
+  line-height: 2;
+}
+
+/* ===== ПРЕМИУМ ТИПОГРАФИЧЕСКИЕ СТИЛИ ===== */
+
+/* Заголовки с правильной иерархией */
+.premium-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--font-size-6xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--app-text-primary);
+  margin-bottom: var(--app-space-lg);
+}
+
+.premium-h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--app-text-primary);
+  margin-bottom: var(--app-space-md);
+}
+
+.premium-h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--app-text-primary);
+  margin-bottom: var(--app-space-sm);
+}
+
+.premium-h4 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--app-text-primary);
+  margin-bottom: var(--app-space-sm);
+}
+
+.premium-h5 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--app-text-secondary);
+  margin-bottom: var(--app-space-xs);
+}
+
+.premium-h6 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-wider);
+  color: var(--app-text-secondary);
+  margin-bottom: var(--app-space-xs);
+  text-transform: uppercase;
+}
+
+/* Премиум текст */
+.premium-body {
+  font-family: 'Crimson Text', serif;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-relaxed);
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--app-text-primary);
+  margin-bottom: var(--app-space-md);
+}
+
+.premium-body-large {
+  font-family: 'Crimson Text', serif;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-loose);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--app-text-primary);
+  margin-bottom: var(--app-space-lg);
+}
+
+.premium-body-small {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--app-text-secondary);
+  margin-bottom: var(--app-space-sm);
+}
+
+/* Премиум цитаты */
+.premium-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-normal);
+  font-style: italic;
+  line-height: var(--line-height-relaxed);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--app-text-primary);
+  position: relative;
+  padding: var(--app-space-xl) var(--app-space-2xl);
+  margin: var(--app-space-2xl) 0;
+  border-left: 4px solid var(--app-mocha-mousse);
+  background: var(--app-glass-bg-weak);
+  border-radius: 0 var(--app-radius-lg) var(--app-radius-lg) 0;
+  backdrop-filter: var(--app-blur-sm);
+  -webkit-backdrop-filter: var(--app-blur-sm);
+}
+
+.premium-quote::before {
+  content: '"';
+  position: absolute;
+  top: var(--app-space-md);
+  left: var(--app-space-lg);
+  font-size: var(--font-size-6xl);
+  color: var(--app-mocha-mousse);
+  opacity: 0.3;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Премиум списки */
+.premium-list {
+  font-family: 'Crimson Text', serif;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+  color: var(--app-text-primary);
+  margin-bottom: var(--app-space-md);
+}
+
+.premium-list li {
+  margin-bottom: var(--app-space-sm);
+  position: relative;
+  padding-left: var(--app-space-lg);
+}
+
+.premium-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--app-mocha-mousse);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
+}
+
+/* Премиум кнопки */
+.premium-button {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  line-height: var(--line-height-tight);
+}
+
+/* Премиум акценты */
+.premium-accent {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wider);
+  color: var(--app-mocha-mousse);
+  background: var(--app-glass-bg-weak);
+  padding: var(--app-space-xs) var(--app-space-sm);
+  border-radius: var(--app-radius-sm);
+  border: 1px solid var(--app-mocha-mousse);
+}
+
+/* Премиум подписи */
+.premium-caption {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--app-text-muted);
+  margin-bottom: var(--app-space-xs);
+}
+
+/* Премиум код */
+.premium-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  color: var(--app-text-primary);
+  background: var(--app-bg-secondary);
+  padding: var(--app-space-xs) var(--app-space-sm);
+  border-radius: var(--app-radius-sm);
+  border: 1px solid var(--app-border-light);
+}
+
+/* Премиум ссылки */
+.premium-link {
+  font-family: 'Crimson Text', serif;
+  font-size: inherit;
+  font-weight: var(--font-weight-normal);
+  color: var(--app-mocha-mousse);
+  text-decoration: none;
+  position: relative;
+  transition: var(--app-transition);
+}
+
+.premium-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--app-mocha-mousse-gradient);
+  transition: width 0.3s ease;
+}
+
+.premium-link:hover::after {
+  width: 100%;
+}
+
+.premium-link:hover {
+  color: var(--app-mocha-mousse-light);
+}
+
+/* Премиум заголовки с градиентами */
+.premium-gradient-title {
+  background: var(--app-gradient-mocha);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: var(--font-weight-bold);
+}
+
+.premium-gradient-subtitle {
+  background: var(--app-gradient-complex-2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Адаптивная типографика */
+@media (max-width: 768px) {
+  .premium-h1 {
+    font-size: var(--font-size-4xl);
+    line-height: var(--line-height-tight);
+  }
+  
+  .premium-h2 {
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-snug);
+  }
+  
+  .premium-h3 {
+    font-size: var(--font-size-xl);
+  }
+  
+  .premium-body {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+  }
+  
+  .premium-quote {
+    font-size: var(--font-size-xl);
+    padding: var(--app-space-lg) var(--app-space-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .premium-h1 {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .premium-h2 {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .premium-body {
+    font-size: var(--font-size-sm);
+  }
+}

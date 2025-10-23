@@ -1,0 +1,120 @@
+# Проверка файла : https://www.yamllint.com/
+
+name: history
+
+networks:
+  history-network:
+    name: history-network
+    driver: bridge
+
+volumes:
+  history-volume-postgres-data:
+    name: history-volume-postgres-data
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /opt/history/volumes/postgres
+
+  history-volume-backend-logs:
+    name: history-volume-backend-logs
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /opt/history/logs/backend
+
+  history-volume-frontend-logs:
+    name: history-volume-frontend-logs
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /opt/history/logs/frontend
+
+  history-volume-nginx:
+    name: history-volume-nginx
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /opt/history/volumes/nginx
+
+  history-volume-certbot-conf:
+    name: history-volume-certbot-conf
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /opt/history/volumes/certbot/conf
+
+  history-volume-certbot-www:
+    name: history-volume-certbot-www
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /opt/history/volumes/certbot/www
+
+services:
+  postgres:
+    image: postgres:latest
+    container_name: history-postgres
+    networks:
+      - history-network
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "History2024!"
+      POSTGRES_DB: "History"
+    ports:
+      - "5433:5432"
+    volumes:
+      - history-volume-postgres-data:/var/lib/postgresql/data:rw
+
+  backend:
+    image: gorbatukam/history-backend:latest
+    container_name: history-backend
+    networks:
+      - history-network
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=History;Username=postgres;Password=History2024!
+    volumes:
+      - history-volume-backend-logs:/app/logs:rw
+    depends_on:
+      - postgres
+
+  frontend:
+    build:
+      context: src/Frontend/Client
+      dockerfile: Dockerfile
+    container_name: history-frontend
+    networks:
+      - history-network
+    ports:
+      - "4200:80"
+    volumes:
+      - history-volume-frontend-logs:/var/log/nginx:rw
+    depends_on:
+      - backend
+
+  nginx:
+    image: nginx:alpine
+    container_name: history-nginx
+    networks:
+      - history-network
+    ports:
+      - "8081:80"
+      - "8443:443"
+    volumes:
+      - /opt/history/app/nginx.conf:/etc/nginx/nginx.conf:ro
+      - /opt/history/logs/nginx-access.log:/var/log/nginx/access.log:rw
+      - /opt/history/logs/nginx-error.log:/var/log/nginx/error.log:rw
+      - history-volume-nginx:/var/cache/nginx:rw
+      - history-volume-certbot-conf:/etc/letsencrypt:rw
+      - history-volume-certbot-www:/var/www/certbot:rw
+    depends_on:
+      - frontend
+      - backend

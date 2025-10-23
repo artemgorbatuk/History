@@ -1,0 +1,126 @@
+  <div class="history-stories-section modular-container vintage-paper mobile-container mobile-padding-extra">
+  <div class="modular-section">
+    <div class="modular-section-header">
+      <h2 class="modular-section-title experimental-title experimental-large app-text-gradient-complex responsive-heading">
+        <span class="title-accent app-emotion-nostalgia">Истории</span>
+        <span class="title-main app-emotion-wisdom">Великих Людей</span>
+      </h2>
+      <p class="modular-section-subtitle experimental-subtitle experimental-text app-emotion-elegance responsive-text">
+        Погрузитесь в удивительные биографии тех, кто изменил ход истории
+      </p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="stories-loading">
+    <div class="loading-animation">
+      <div class="loading-book loading-spinner"></div>
+      <div class="loading-text loading-dots">Загружаем истории</div>
+    </div>
+  </div>
+  
+  <div *ngIf="error" class="stories-error">
+    <div class="error-icon">📖</div>
+    <p class="error-text">Ошибка загрузки историй: {{ error }}</p>
+  </div>
+  
+  <div *ngIf="!loading && !error && persons.length === 0" class="stories-empty">
+    <div class="empty-illustration">
+      <div class="empty-book">📚</div>
+      <div class="empty-pages">
+        <div class="page page-1"></div>
+        <div class="page page-2"></div>
+        <div class="page page-3"></div>
+      </div>
+    </div>
+    <p class="empty-text">Истории еще не добавлены</p>
+    <p class="empty-subtext">Станьте первым, кто поделится историей великого человека</p>
+  </div>
+  
+  <div *ngIf="!loading && !error && persons.length > 0" class="modular-grid modular-grid-3 list-stagger">
+    <!-- Кнопка добавления истории -->
+    <div class="modular-button-group">
+      <a routerLink="/persons/create" class="add-story-btn experimental-button app-gradient-mocha app-shadow-mocha responsive-button gpu-accelerated performance-animation button-press modular-button modular-button-primary mobile-button touch-target">
+      <div class="btn-icon">+</div>
+      <div class="btn-text">
+        <span class="btn-title">Добавить историю</span>
+        <span class="btn-subtitle">Новая персона</span>
+      </div>
+      </a>
+    </div>
+    
+        <div *ngFor="let person of persons; let i = index" 
+             class="story-card modular-card artistic-card hand-drawn watercolor-spots animate-slide-up gpu-accelerated performance-animation card-hover-in mobile-card mobile-optimized" 
+             [style.animation-delay]="(i * 0.1) + 's'"
+             [routerLink]="['/persons', person.id]"
+             (mouseenter)="onCardHover()"
+             (click)="onCardClick()">
+      
+      <div class="story-card-inner">
+            <div class="story-portrait">
+              <div *ngIf="!person.photoUrl || hasImageError(person.id); else photoBlock">
+                <div class="portrait-placeholder">
+                  <div class="author-illustration" [innerHTML]="getAuthorIllustration(person.name)"></div>
+                </div>
+              </div>
+              <ng-template #photoBlock>
+                <img [src]="person.photoUrl" 
+                     [alt]="person.name" 
+                     class="portrait-photo"
+                     (error)="onImageError($event, person.id)"
+                     (load)="onImageLoad($event, person.id)">
+              </ng-template>
+            </div>
+        
+        <div class="story-content">
+          <h3 class="story-name handwritten">{{ person.name }}</h3>
+          <p class="story-location" *ngIf="person.birthPlace">
+            <span class="location-icon">📍</span>
+            {{ person.birthPlace }}
+          </p>
+          <p class="story-years" *ngIf="person.birthDate">
+            <span class="year-icon">📅</span>
+            {{ person.birthDate | date:'yyyy' }}
+            <span *ngIf="person.deathDate"> - {{ person.deathDate | date:'yyyy' }}</span>
+          </p>
+          <div class="story-tags">
+            <span class="story-tag tag-era">Историческая личность</span>
+            <span class="story-tag tag-status">Документировано</span>
+          </div>
+        </div>
+        
+        <div class="story-actions">
+          <div class="action-btn action-view">
+            <span class="action-icon">👁</span>
+            <span class="action-text">Читать историю</span>
+          </div>
+        </div>
+        
+        <div class="story-timeline">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Call-to-Action блок -->
+    <div class="stories-summary mobile-padding-extra">
+      <div class="cta-content">
+        <h3 class="cta-title">Погрузитесь в мир литературы</h3>
+        <p class="cta-text">
+          Каждая история - это путешествие во времени, где слова становятся мостами между эпохами. 
+          Откройте для себя наследие великих писателей и найдите вдохновение для собственного творчества.
+        </p>
+        <div class="cta-actions">
+          <div class="cta-btn primary">
+            <span class="btn-icon">📚</span>
+            <span class="btn-text">Начать чтение</span>
+          </div>
+          <div class="cta-btn secondary">
+            <span class="btn-icon">✨</span>
+            <span class="btn-text">Найти вдохновение</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

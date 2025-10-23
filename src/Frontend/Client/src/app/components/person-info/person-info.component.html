@@ -1,0 +1,78 @@
+<div *ngIf="loading" class="app-loading">
+  <p class="app-loading-text">Загрузка...</p>
+</div>
+
+<div *ngIf="error" class="app-error">
+  <p class="app-error-text">Ошибка: {{ error }}</p>
+  <a routerLink="/persons" class="app-btn app-btn-secondary">Вернуться к списку</a>
+</div>
+
+<div *ngIf="!loading && !error && person" class="app-card">
+  <div class="app-card-header">
+    <div class="app-header-content">
+      <h2 class="app-card-title">{{ person.name }}</h2>
+      <div class="app-actions">
+        <a [routerLink]="['/persons', person.id, 'update']" class="app-btn app-btn-primary">Редактировать</a>
+        <a routerLink="/persons" class="app-btn app-btn-secondary">Назад к списку</a>
+      </div>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <div class="app-info-layout">
+      <div class="app-info-main">
+        <h3 class="app-section-title">Основная информация</h3>
+        <table class="app-info-table">
+          <tbody class="app-table-body">
+            <tr class="app-table-row">
+              <td class="app-info-label"><strong>ID:</strong></td>
+              <td class="app-info-value">{{ person.id }}</td>
+            </tr>
+            <tr class="app-table-row">
+              <td class="app-info-label"><strong>Имя:</strong></td>
+              <td class="app-info-value">{{ person.name }}</td>
+            </tr>
+            <tr class="app-table-row">
+              <td class="app-info-label"><strong>Дата рождения:</strong></td>
+              <td class="app-info-value">{{ person.birthDate ? formatDate(person.birthDate) : 'Не указана' }}</td>
+            </tr>
+            <tr class="app-table-row">
+              <td class="app-info-label"><strong>Дата смерти:</strong></td>
+              <td class="app-info-value">{{ person.deathDate ? formatDate(person.deathDate) : 'Не указана' }}</td>
+            </tr>
+            <tr class="app-table-row">
+              <td class="app-info-label"><strong>Возраст:</strong></td>
+              <td class="app-info-value">{{ person.age ? person.age + ' лет' : 'Не определен' }}</td>
+            </tr>
+            <tr class="app-table-row">
+              <td class="app-info-label"><strong>Место рождения:</strong></td>
+              <td class="app-info-value">{{ person.birthPlace || 'Не указано' }}</td>
+            </tr>
+            <tr *ngIf="person.biography" class="app-table-row">
+              <td class="app-info-label"><strong>Биография:</strong></td>
+              <td class="app-info-value">{{ person.biography }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="app-info-photo" *ngIf="person.photoUrl">
+        <h3 class="app-section-title">Фотография</h3>
+        <div *ngIf="!imageError; else photoError">
+          <img [src]="person.photoUrl" 
+               [alt]="person.name" 
+               class="app-photo"
+               (error)="onImageError($event)"
+               (load)="onImageLoad($event)">
+        </div>
+        <ng-template #photoError>
+          <div class="app-photo-error">
+            <div class="photo-placeholder">
+              <div class="photo-initial">{{ person.name.charAt(0) }}</div>
+              <p>Фото недоступно</p>
+              <p class="debug-info">URL: {{ person.photoUrl }}</p>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

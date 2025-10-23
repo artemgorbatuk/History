@@ -1,0 +1,1620 @@
+/* ===== СОВРЕМЕННАЯ ЦВЕТОВАЯ СХЕМА ПРИЛОЖЕНИЯ ===== */
+
+:root {
+  /* ===== ПРОДВИНУТАЯ ЦВЕТОВАЯ СИСТЕМА 2025 ===== */
+  
+  /* ===== PANTONE MOCHA MOUSSE ЦВЕТА ===== */
+  --app-mocha-mousse: #967259;
+  --app-mocha-mousse-light: #b8956a;
+  --app-mocha-mousse-dark: #7a5a47;
+  --app-mocha-mousse-gradient: linear-gradient(135deg, #967259 0%, #b8956a 50%, #7a5a47 100%);
+  --app-mocha-mousse-shadow: rgba(150, 114, 89, 0.3);
+  
+  /* ===== ОСНОВНЫЕ ЦВЕТА ДЛЯ ИСТОРИИ ЛЮДЕЙ ===== */
+  --app-primary: #1a1a2e;
+  --app-primary-hover: #16213e;
+  --app-primary-light: #4a4a6a;
+  --app-primary-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  --app-primary-shadow: rgba(26, 26, 46, 0.4);
+  
+  /* ===== FUTURE DUSK ЦВЕТА ===== */
+  --app-future-dusk: #2d1b69;
+  --app-future-dusk-light: #4a2c8a;
+  --app-future-dusk-gradient: linear-gradient(135deg, #2d1b69 0%, #1a0b3d 100%);
+  
+  /* ===== ИСТОРИЧЕСКИЕ АКЦЕНТЫ ===== */
+  --app-historical-gold: #d4af37;
+  --app-historical-bronze: #cd7f32;
+  --app-historical-silver: #c0c0c0;
+  --app-vintage-paper: #f7f3e9;
+  --app-ink-dark: #1a1a1a;
+  
+  /* ===== СЛОЖНЫЕ ГРАДИЕНТЫ 2025 ===== */
+  --app-gradient-sunset: linear-gradient(135deg, #ff6b6b 0%, #feca57 25%, #48dbfb 50%, #ff9ff3 75%, #54a0ff 100%);
+  --app-gradient-aurora: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+  --app-gradient-mystic: linear-gradient(135deg, #a8edea 0%, #fed6e3 25%, #d299c2 50%, #fef9d7 75%, #89f7fe 100%);
+  --app-gradient-vintage: linear-gradient(135deg, #d4af37 0%, #cd7f32 25%, #c0c0c0 50%, #f7f3e9 75%, #1a1a1a 100%);
+  --app-gradient-mocha: linear-gradient(135deg, #967259 0%, #b8956a 25%, #d4af37 50%, #f7f3e9 75%, #1a1a2e 100%);
+  
+  /* ===== МНОГОСЛОЙНЫЕ ГРАДИЕНТЫ ===== */
+  --app-gradient-complex-1: 
+    radial-gradient(circle at 20% 80%, rgba(150, 114, 89, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(45, 27, 105, 0.4) 0%, transparent 50%),
+    linear-gradient(135deg, #1a1a2e 0%, #2d1b69 50%, #967259 100%);
+  
+  --app-gradient-complex-2: 
+    conic-gradient(from 0deg, #d4af37 0deg, #967259 90deg, #2d1b69 180deg, #1a1a2e 270deg, #d4af37 360deg),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%);
+  
+  --app-gradient-complex-3: 
+    radial-gradient(ellipse at top, rgba(150, 114, 89, 0.2) 0%, transparent 70%),
+    radial-gradient(ellipse at bottom, rgba(45, 27, 105, 0.3) 0%, transparent 70%),
+    linear-gradient(180deg, #1a1a2e 0%, #2d1b69 50%, #967259 100%);
+  
+  /* ===== ЦВЕТОВЫЕ ТЕМЫ ===== */
+  --app-theme-warm: #967259;
+  --app-theme-cool: #2d1b69;
+  --app-theme-neutral: #64748b;
+  --app-theme-accent: #d4af37;
+  
+  /* ===== СЕМАНТИЧЕСКИЕ ЦВЕТА ===== */
+  --app-emotion-nostalgia: #967259;
+  --app-emotion-mystery: #2d1b69;
+  --app-emotion-wisdom: #d4af37;
+  --app-emotion-elegance: #c0c0c0;
+  --app-emotion-depth: #1a1a2e;
+  
+  --app-secondary: #64748b;
+  --app-secondary-hover: #475569;
+  --app-secondary-light: #94a3b8;
+  --app-secondary-gradient: linear-gradient(135deg, #64748b 0%, #475569 100%);
+  --app-secondary-shadow: rgba(100, 116, 139, 0.25);
+  
+  --app-success: #10b981;
+  --app-success-hover: #059669;
+  --app-success-light: #6ee7b7;
+  --app-success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --app-success-shadow: rgba(16, 185, 129, 0.25);
+  
+  --app-danger: #ef4444;
+  --app-danger-hover: #dc2626;
+  --app-danger-light: #fca5a5;
+  --app-danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  --app-danger-shadow: rgba(239, 68, 68, 0.25);
+  
+  --app-warning: #f59e0b;
+  --app-warning-hover: #d97706;
+  --app-warning-light: #fbbf24;
+  --app-warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  --app-warning-shadow: rgba(245, 158, 11, 0.25);
+  
+  --app-info: #3b82f6;
+  --app-info-hover: #2563eb;
+  --app-info-light: #93c5fd;
+  --app-info-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --app-info-shadow: rgba(59, 130, 246, 0.25);
+  
+  /* ===== ТЕКСТОВЫЕ ЦВЕТА ===== */
+  --app-text-primary: #1e293b;
+  --app-text-secondary: #475569;
+  --app-text-muted: #64748b;
+  --app-text-light: #f1f5f9;
+  --app-text-white: #ffffff;
+  --app-text-dark: #0f172a;
+  --app-text-accent: #6366f1;
+  
+  /* ===== ФОНОВЫЕ ЦВЕТА ===== */
+  --app-bg-primary: #ffffff;
+  --app-bg-secondary: #f8fafc;
+  --app-bg-light: #f1f5f9;
+  --app-bg-dark: #0f172a;
+  --app-bg-hover: #e2e8f0;
+  --app-bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --app-bg-glass: rgba(255, 255, 255, 0.25);
+  --app-bg-glass-dark: rgba(0, 0, 0, 0.25);
+  
+  /* ===== ГРАНИЦЫ ===== */
+  --app-border-light: #e2e8f0;
+  --app-border-medium: #cbd5e1;
+  --app-border-focus: #6366f1;
+  --app-border-accent: #a5b4fc;
+  
+  /* ===== СОСТОЯНИЯ ===== */
+  --app-error-bg: #fef2f2;
+  --app-error-border: #fecaca;
+  --app-error-text: #991b1b;
+  
+  --app-warning-bg: #fffbeb;
+  --app-warning-border: #fed7aa;
+  --app-warning-text: #92400e;
+  
+  --app-info-bg: #eff6ff;
+  --app-info-border: #bfdbfe;
+  --app-info-text: #1e40af;
+  
+  /* ===== СОВРЕМЕННЫЕ ТЕНИ ===== */
+  --app-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --app-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --app-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --app-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --app-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --app-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --app-shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  
+  /* ===== ПЕРЕХОДЫ И АНИМАЦИИ ===== */
+  --app-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --app-transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --app-transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --app-transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* ===== РАДИУСЫ ===== */
+  --app-radius-sm: 0.375rem;
+  --app-radius-md: 0.5rem;
+  --app-radius-lg: 0.75rem;
+  --app-radius-xl: 1rem;
+  --app-radius-2xl: 1.5rem;
+  --app-radius-full: 9999px;
+  
+  /* ===== SPACING ===== */
+  --app-space-xs: 0.25rem;
+  --app-space-sm: 0.5rem;
+  --app-space-md: 1rem;
+  --app-space-lg: 1.5rem;
+  --app-space-xl: 2rem;
+  --app-space-2xl: 3rem;
+  --app-space-3xl: 4rem;
+}
+
+/* ===== СОВРЕМЕННАЯ ТЕМНАЯ ТЕМА ===== */
+[data-theme="dark"] {
+  /* ===== ТЕКСТОВЫЕ ЦВЕТА ===== */
+  --app-text-primary: #f8fafc;
+  --app-text-secondary: #cbd5e1;
+  --app-text-muted: #94a3b8;
+  --app-text-light: #1e293b;
+  --app-text-dark: #f8fafc;
+  --app-text-accent: #a5b4fc;
+  
+  /* ===== ФОНОВЫЕ ЦВЕТА ===== */
+  --app-bg-primary: #0f172a;
+  --app-bg-secondary: #1e293b;
+  --app-bg-light: #334155;
+  --app-bg-hover: #475569;
+  --app-bg-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  --app-bg-glass: rgba(15, 23, 42, 0.8);
+  --app-bg-glass-dark: rgba(0, 0, 0, 0.5);
+  
+  /* ===== ГРАНИЦЫ ===== */
+  --app-border-light: #334155;
+  --app-border-medium: #475569;
+  --app-border-focus: #6366f1;
+  --app-border-accent: #a5b4fc;
+  
+  /* ===== СОСТОЯНИЯ ===== */
+  --app-error-bg: #7f1d1d;
+  --app-error-border: #dc2626;
+  --app-error-text: #fecaca;
+  
+  --app-warning-bg: #78350f;
+  --app-warning-border: #f59e0b;
+  --app-warning-text: #fbbf24;
+  
+  --app-info-bg: #1e3a8a;
+  --app-info-border: #3b82f6;
+  --app-info-text: #93c5fd;
+}
+
+/* ===== ДОПОЛНИТЕЛЬНЫЕ СОВРЕМЕННЫЕ СТИЛИ ===== */
+.glass-effect {
+  background: var(--app-bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gradient-text {
+  background: var(--app-primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: var(--app-primary-gradient);
+}
+
+.shadow-glow {
+  box-shadow: 0 0 20px var(--app-primary-shadow);
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== GLASSMORPHISM ЭФФЕКТЫ ===== */
+:root {
+  /* Glassmorphism переменные */
+  --app-glass-bg: rgba(255, 255, 255, 0.1);
+  --app-glass-bg-strong: rgba(255, 255, 255, 0.2);
+  --app-glass-bg-weak: rgba(255, 255, 255, 0.05);
+  --app-glass-border: rgba(255, 255, 255, 0.2);
+  --app-glass-border-strong: rgba(255, 255, 255, 0.3);
+  --app-glass-shadow: rgba(0, 0, 0, 0.1);
+  --app-glass-shadow-strong: rgba(0, 0, 0, 0.2);
+  
+  /* Dark theme glassmorphism */
+  --app-glass-dark-bg: rgba(0, 0, 0, 0.1);
+  --app-glass-dark-bg-strong: rgba(0, 0, 0, 0.2);
+  --app-glass-dark-bg-weak: rgba(0, 0, 0, 0.05);
+  --app-glass-dark-border: rgba(255, 255, 255, 0.1);
+  --app-glass-dark-border-strong: rgba(255, 255, 255, 0.2);
+  --app-glass-dark-shadow: rgba(0, 0, 0, 0.3);
+  --app-glass-dark-shadow-strong: rgba(0, 0, 0, 0.5);
+  
+  /* Blur эффекты */
+  --app-blur-sm: blur(4px);
+  --app-blur-md: blur(8px);
+  --app-blur-lg: blur(16px);
+  --app-blur-xl: blur(24px);
+  --app-blur-2xl: blur(40px);
+}
+
+[data-theme="dark"] {
+  --app-glass-bg: var(--app-glass-dark-bg);
+  --app-glass-bg-strong: var(--app-glass-dark-bg-strong);
+  --app-glass-bg-weak: var(--app-glass-dark-bg-weak);
+  --app-glass-border: var(--app-glass-dark-border);
+  --app-glass-border-strong: var(--app-glass-dark-border-strong);
+  --app-glass-shadow: var(--app-glass-dark-shadow);
+  --app-glass-shadow-strong: var(--app-glass-dark-shadow-strong);
+}
+
+/* Glassmorphism утилиты */
+.app-glass {
+  background: var(--app-glass-bg);
+  backdrop-filter: var(--app-blur-md);
+  -webkit-backdrop-filter: var(--app-blur-md);
+  border: 1px solid var(--app-glass-border);
+  box-shadow: 0 8px 32px var(--app-glass-shadow);
+}
+
+.app-glass-strong {
+  background: var(--app-glass-bg-strong);
+  backdrop-filter: var(--app-blur-lg);
+  -webkit-backdrop-filter: var(--app-blur-lg);
+  border: 1px solid var(--app-glass-border-strong);
+  box-shadow: 0 12px 40px var(--app-glass-shadow-strong);
+}
+
+.app-glass-weak {
+  background: var(--app-glass-bg-weak);
+  backdrop-filter: var(--app-blur-sm);
+  -webkit-backdrop-filter: var(--app-blur-sm);
+  border: 1px solid var(--app-glass-border);
+  box-shadow: 0 4px 16px var(--app-glass-shadow);
+}
+
+.app-glass-card {
+  background: var(--app-glass-bg);
+  backdrop-filter: var(--app-blur-md);
+  -webkit-backdrop-filter: var(--app-blur-md);
+  border: 1px solid var(--app-glass-border);
+  border-radius: var(--app-radius-xl);
+  box-shadow: 0 8px 32px var(--app-glass-shadow);
+  transition: var(--app-transition);
+}
+
+.app-glass-card:hover {
+  background: var(--app-glass-bg-strong);
+  border-color: var(--app-glass-border-strong);
+  box-shadow: 0 12px 40px var(--app-glass-shadow-strong);
+  transform: translateY(-2px);
+}
+
+.app-glass-nav {
+  background: var(--app-glass-bg-weak);
+  backdrop-filter: var(--app-blur-lg);
+  -webkit-backdrop-filter: var(--app-blur-lg);
+  border-bottom: 1px solid var(--app-glass-border);
+  box-shadow: 0 4px 16px var(--app-glass-shadow);
+}
+
+.app-glass-button {
+  background: var(--app-glass-bg);
+  backdrop-filter: var(--app-blur-sm);
+  -webkit-backdrop-filter: var(--app-blur-sm);
+  border: 1px solid var(--app-glass-border);
+  box-shadow: 0 4px 16px var(--app-glass-shadow);
+  transition: var(--app-transition);
+}
+
+.app-glass-button:hover {
+  background: var(--app-glass-bg-strong);
+  border-color: var(--app-glass-border-strong);
+  box-shadow: 0 6px 20px var(--app-glass-shadow-strong);
+  transform: translateY(-1px);
+}
+
+.app-glass-input {
+  background: var(--app-glass-bg-weak);
+  backdrop-filter: var(--app-blur-sm);
+  -webkit-backdrop-filter: var(--app-blur-sm);
+  border: 1px solid var(--app-glass-border);
+  box-shadow: inset 0 2px 4px var(--app-glass-shadow);
+  transition: var(--app-transition);
+}
+
+.app-glass-input:focus {
+  background: var(--app-glass-bg);
+  border-color: var(--app-glass-border-strong);
+  box-shadow: inset 0 2px 4px var(--app-glass-shadow), 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Специальные glassmorphism эффекты */
+.app-glass-morphism {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: var(--app-blur-lg);
+  -webkit-backdrop-filter: var(--app-blur-lg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.app-glass-frosted {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: var(--app-blur-xl);
+  -webkit-backdrop-filter: var(--app-blur-xl);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.app-glass-crystal {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.2) 0%, 
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: var(--app-blur-2xl);
+  -webkit-backdrop-filter: var(--app-blur-2xl);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 16px 48px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Анимированные glassmorphism эффекты */
+@keyframes glassShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.app-glass-shimmer {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    transparent 100%);
+  background-size: 200% 100%;
+  animation: glassShimmer 2s infinite;
+}
+
+@keyframes glassPulse {
+  0%, 100% { 
+    background: var(--app-glass-bg);
+    box-shadow: 0 8px 32px var(--app-glass-shadow);
+  }
+  50% { 
+    background: var(--app-glass-bg-strong);
+    box-shadow: 0 12px 40px var(--app-glass-shadow-strong);
+  }
+}
+
+.app-glass-pulse {
+  animation: glassPulse 3s ease-in-out infinite;
+}
+
+/* ===== ГРАДИЕНТЫ И СВЕТОВЫЕ АКЦЕНТЫ 2025 ===== */
+
+/* Световые эффекты */
+:root {
+  /* Световые акценты */
+  --light-accent-primary: rgba(255, 255, 255, 0.1);
+  --light-accent-secondary: rgba(255, 255, 255, 0.05);
+  --light-accent-strong: rgba(255, 255, 255, 0.2);
+  --light-accent-weak: rgba(255, 255, 255, 0.03);
+  
+  /* Световые тени */
+  --light-shadow-soft: 0 0 20px rgba(255, 255, 255, 0.1);
+  --light-shadow-medium: 0 0 40px rgba(255, 255, 255, 0.15);
+  --light-shadow-strong: 0 0 60px rgba(255, 255, 255, 0.2);
+  --light-shadow-glow: 0 0 80px rgba(255, 255, 255, 0.25);
+  
+  /* Цветные световые эффекты */
+  --light-mocha: rgba(150, 114, 89, 0.2);
+  --light-gold: rgba(212, 175, 55, 0.3);
+  --light-dusk: rgba(45, 27, 105, 0.2);
+  --light-silver: rgba(192, 192, 192, 0.15);
+  
+  /* Анимированные световые эффекты */
+  --light-pulse: 0 0 20px rgba(150, 114, 89, 0.4);
+  --light-breathe: 0 0 30px rgba(212, 175, 55, 0.3);
+  --light-dance: 0 0 40px rgba(45, 27, 105, 0.2);
+  --light-shimmer: 0 0 50px rgba(255, 255, 255, 0.1);
+}
+
+/* Световые утилиты */
+.light-accent {
+  background: var(--light-accent-primary);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.light-accent-strong {
+  background: var(--light-accent-strong);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.light-accent-weak {
+  background: var(--light-accent-weak);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* Световые тени */
+.light-shadow-soft {
+  box-shadow: var(--light-shadow-soft);
+}
+
+.light-shadow-medium {
+  box-shadow: var(--light-shadow-medium);
+}
+
+.light-shadow-strong {
+  box-shadow: var(--light-shadow-strong);
+}
+
+.light-shadow-glow {
+  box-shadow: var(--light-shadow-glow);
+}
+
+/* Цветные световые эффекты */
+.light-mocha {
+  box-shadow: 0 0 30px var(--light-mocha);
+}
+
+.light-gold {
+  box-shadow: 0 0 30px var(--light-gold);
+}
+
+.light-dusk {
+  box-shadow: 0 0 30px var(--light-dusk);
+}
+
+.light-silver {
+  box-shadow: 0 0 30px var(--light-silver);
+}
+
+/* Анимированные световые эффекты */
+.light-pulse {
+  animation: lightPulse 2s ease-in-out infinite;
+}
+
+.light-breathe {
+  animation: lightBreathe 3s ease-in-out infinite;
+}
+
+.light-dance {
+  animation: lightDance 4s ease-in-out infinite;
+}
+
+.light-shimmer {
+  animation: lightShimmer 2s linear infinite;
+}
+
+/* Градиентные световые эффекты */
+.gradient-light-1 {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(150, 114, 89, 0.2) 50%, 
+    rgba(255, 255, 255, 0.05) 100%);
+}
+
+.gradient-light-2 {
+  background: linear-gradient(135deg, 
+    rgba(212, 175, 55, 0.2) 0%, 
+    rgba(45, 27, 105, 0.3) 50%, 
+    rgba(192, 192, 192, 0.1) 100%);
+}
+
+.gradient-light-3 {
+  background: linear-gradient(135deg, 
+    rgba(150, 114, 89, 0.3) 0%, 
+    rgba(255, 255, 255, 0.1) 25%, 
+    rgba(212, 175, 55, 0.2) 50%, 
+    rgba(45, 27, 105, 0.2) 75%, 
+    rgba(192, 192, 192, 0.1) 100%);
+}
+
+/* Световые границы */
+.light-border {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.light-border-strong {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.15);
+}
+
+.light-border-glow {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    inset 0 0 20px rgba(255, 255, 255, 0.1),
+    0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Световые кнопки */
+.light-button {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 4px 15px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.light-button:hover {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.2) 0%, 
+    rgba(255, 255, 255, 0.1) 100%);
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Световые карточки */
+.light-card {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.05) 0%, 
+    rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.light-card:hover {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.08) 0%, 
+    rgba(255, 255, 255, 0.04) 100%);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Световые формы */
+.light-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.light-input:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(150, 114, 89, 0.3);
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 0 0 3px rgba(150, 114, 89, 0.1),
+    0 0 20px rgba(150, 114, 89, 0.2);
+}
+
+/* Световые навигация */
+.light-nav {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Световые модальные окна */
+.light-modal {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+
+/* Световые уведомления */
+.light-notification {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.15) 0%, 
+    rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Анимации световых эффектов */
+@keyframes lightPulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(150, 114, 89, 0.4);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(150, 114, 89, 0.6);
+  }
+}
+
+@keyframes lightBreathe {
+  0%, 100% { 
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+  }
+}
+
+@keyframes lightDance {
+  0%, 100% { 
+    box-shadow: 0 0 40px rgba(45, 27, 105, 0.2);
+  }
+  25% { 
+    box-shadow: 0 0 60px rgba(45, 27, 105, 0.4);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(45, 27, 105, 0.2);
+  }
+  75% { 
+    box-shadow: 0 0 60px rgba(45, 27, 105, 0.4);
+  }
+}
+
+    @keyframes lightShimmer {
+      0% { 
+        box-shadow: 0 0 50px rgba(255, 255, 255, 0.1);
+      }
+      50% { 
+        box-shadow: 0 0 80px rgba(255, 255, 255, 0.3);
+      }
+      100% { 
+        box-shadow: 0 0 50px rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    /* ===== РУЧНЫЕ ИЛЛЮСТРАЦИИ И "ЖИВЫЕ" РИСУНКИ ===== */
+
+    /* Эффект ручного рисунка */
+    .hand-drawn {
+      position: relative;
+      filter: contrast(1.1) brightness(1.05);
+    }
+
+    .hand-drawn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(150, 114, 89, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(45, 27, 105, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.7;
+    }
+
+    .hand-drawn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(45deg, transparent 48%, rgba(150, 114, 89, 0.03) 49%, rgba(150, 114, 89, 0.03) 51%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(45, 27, 105, 0.02) 49%, rgba(45, 27, 105, 0.02) 51%, transparent 52%);
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.6;
+    }
+
+    /* Эффект акварели */
+    .watercolor {
+      position: relative;
+      background: 
+        radial-gradient(circle at 30% 30%, rgba(150, 114, 89, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 70% 70%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 20%, rgba(45, 27, 105, 0.08) 0%, transparent 40%);
+      background-size: 200% 200%, 150% 150%, 180% 180%;
+      animation: watercolorFlow 8s ease-in-out infinite;
+    }
+
+    @keyframes watercolorFlow {
+      0%, 100% { 
+        background-position: 0% 0%, 0% 0%, 0% 0%;
+      }
+      25% { 
+        background-position: 100% 0%, 50% 50%, 0% 100%;
+      }
+      50% { 
+        background-position: 100% 100%, 100% 100%, 50% 50%;
+      }
+      75% { 
+        background-position: 0% 100%, 50% 0%, 100% 0%;
+      }
+    }
+
+    /* Эффект карандашного наброска */
+    .sketch {
+      position: relative;
+      filter: contrast(1.2) saturate(0.8);
+    }
+
+    .sketch::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(150, 114, 89, 0.1) 2px,
+          rgba(150, 114, 89, 0.1) 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 2px,
+          rgba(45, 27, 105, 0.08) 2px,
+          rgba(45, 27, 105, 0.08) 4px
+        );
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.6;
+    }
+
+    /* Эффект пастели */
+    .pastel {
+      background: 
+        linear-gradient(135deg, 
+          rgba(150, 114, 89, 0.1) 0%, 
+          rgba(212, 175, 55, 0.08) 25%, 
+          rgba(45, 27, 105, 0.06) 50%, 
+          rgba(192, 192, 192, 0.05) 75%, 
+          rgba(150, 114, 89, 0.1) 100%);
+      filter: blur(0.5px) contrast(1.1);
+    }
+
+    /* Эффект угольного рисунка */
+    .charcoal {
+      background: 
+        radial-gradient(ellipse at center, 
+          rgba(26, 26, 46, 0.8) 0%, 
+          rgba(45, 27, 105, 0.6) 30%, 
+          rgba(150, 114, 89, 0.4) 60%, 
+          transparent 100%);
+      filter: contrast(1.3) brightness(0.9);
+    }
+
+    /* Эффект акварельной кисти */
+    .brush-stroke {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brush-stroke::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: 
+        conic-gradient(from 0deg, 
+          transparent 0deg, 
+          rgba(150, 114, 89, 0.1) 30deg, 
+          transparent 60deg,
+          rgba(212, 175, 55, 0.08) 90deg,
+          transparent 120deg,
+          rgba(45, 27, 105, 0.06) 150deg,
+          transparent 180deg,
+          rgba(192, 192, 192, 0.04) 210deg,
+          transparent 240deg,
+          rgba(150, 114, 89, 0.1) 270deg,
+          transparent 300deg,
+          rgba(212, 175, 55, 0.08) 330deg,
+          transparent 360deg);
+      animation: brushRotate 12s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes brushRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Эффект мятой бумаги */
+    .paper-texture {
+      position: relative;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.05) 0%, transparent 50%),
+        linear-gradient(45deg, transparent 48%, rgba(150, 114, 89, 0.02) 49%, rgba(150, 114, 89, 0.02) 51%, transparent 52%);
+      background-size: 100px 100px, 150px 150px, 20px 20px;
+    }
+
+    .paper-texture::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 1px,
+          rgba(150, 114, 89, 0.03) 1px,
+          rgba(150, 114, 89, 0.03) 2px
+        );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Эффект акварельных пятен */
+    .watercolor-spots {
+      position: relative;
+    }
+
+    .watercolor-spots::before {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 15%;
+      width: 30px;
+      height: 30px;
+      background: radial-gradient(circle, rgba(150, 114, 89, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: spotFloat1 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .watercolor-spots::after {
+      content: '';
+      position: absolute;
+      top: 60%;
+      right: 20%;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: spotFloat2 8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes spotFloat1 {
+      0%, 100% { 
+        transform: translateY(0px) scale(1);
+        opacity: 0.6;
+      }
+      50% { 
+        transform: translateY(-10px) scale(1.2);
+        opacity: 0.8;
+      }
+    }
+
+    @keyframes spotFloat2 {
+      0%, 100% { 
+        transform: translateY(0px) scale(1);
+        opacity: 0.4;
+      }
+      50% { 
+        transform: translateY(-15px) scale(1.3);
+        opacity: 0.7;
+      }
+    }
+
+    /* Эффект рукописного текста */
+    .handwritten {
+      font-family: 'Crimson Text', serif;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      text-shadow: 
+        1px 1px 0px rgba(150, 114, 89, 0.1),
+        2px 2px 0px rgba(45, 27, 105, 0.05);
+      position: relative;
+    }
+
+    .handwritten::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(90deg, transparent 0%, rgba(150, 114, 89, 0.02) 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Эффект старинной бумаги */
+    .vintage-paper {
+      background: 
+        linear-gradient(135deg, 
+          rgba(247, 243, 233, 0.9) 0%, 
+          rgba(240, 235, 220, 0.8) 25%, 
+          rgba(233, 227, 210, 0.7) 50%, 
+          rgba(226, 219, 200, 0.8) 75%, 
+          rgba(219, 211, 190, 0.9) 100%);
+      position: relative;
+    }
+
+    .vintage-paper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 30% 30%, rgba(150, 114, 89, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(45, 27, 105, 0.08) 0%, transparent 50%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 2px,
+          rgba(150, 114, 89, 0.02) 2px,
+          rgba(150, 114, 89, 0.02) 4px
+        );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Эффект карандашной штриховки */
+    .pencil-shading {
+      background: 
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 1px,
+          rgba(150, 114, 89, 0.05) 1px,
+          rgba(150, 114, 89, 0.05) 2px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 1px,
+          rgba(45, 27, 105, 0.03) 1px,
+          rgba(45, 27, 105, 0.03) 2px
+        );
+    }
+
+    /* Комбинированные эффекты */
+    .artistic-card {
+      position: relative;
+      background: var(--app-glass-bg);
+      backdrop-filter: var(--app-blur-md);
+      -webkit-backdrop-filter: var(--app-blur-md);
+      border-radius: var(--app-radius-2xl);
+      overflow: hidden;
+    }
+
+    .artistic-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(150, 114, 89, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+        linear-gradient(135deg, 
+          rgba(255, 255, 255, 0.1) 0%, 
+          transparent 50%, 
+          rgba(45, 27, 105, 0.05) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .artistic-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 3px,
+          rgba(150, 114, 89, 0.02) 3px,
+          rgba(150, 114, 89, 0.02) 4px
+        );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+/* ===== ПРОДВИНУТЫЕ ЦВЕТОВЫЕ УТИЛИТЫ ===== */
+
+/* Mocha Mousse утилиты */
+.app-mocha-bg {
+  background: var(--app-mocha-mousse);
+  color: var(--app-text-white);
+}
+
+.app-mocha-gradient {
+  background: var(--app-mocha-mousse-gradient);
+  color: var(--app-text-white);
+}
+
+.app-mocha-text {
+  color: var(--app-mocha-mousse);
+}
+
+.app-mocha-border {
+  border-color: var(--app-mocha-mousse);
+}
+
+/* Сложные градиенты */
+.app-gradient-sunset {
+  background: var(--app-gradient-sunset);
+  color: var(--app-text-white);
+}
+
+.app-gradient-aurora {
+  background: var(--app-gradient-aurora);
+  color: var(--app-text-white);
+}
+
+.app-gradient-mystic {
+  background: var(--app-gradient-mystic);
+  color: var(--app-text-primary);
+}
+
+.app-gradient-vintage {
+  background: var(--app-gradient-vintage);
+  color: var(--app-text-primary);
+}
+
+.app-gradient-mocha {
+  background: var(--app-gradient-mocha);
+  color: var(--app-text-white);
+}
+
+/* Многослойные градиенты */
+.app-gradient-complex-1 {
+  background: var(--app-gradient-complex-1);
+  color: var(--app-text-white);
+}
+
+.app-gradient-complex-2 {
+  background: var(--app-gradient-complex-2);
+  color: var(--app-text-white);
+}
+
+.app-gradient-complex-3 {
+  background: var(--app-gradient-complex-3);
+  color: var(--app-text-white);
+}
+
+/* Семантические цвета */
+.app-emotion-nostalgia {
+  color: var(--app-emotion-nostalgia);
+  background: linear-gradient(135deg, var(--app-emotion-nostalgia), var(--app-mocha-mousse-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-emotion-mystery {
+  color: var(--app-emotion-mystery);
+  background: linear-gradient(135deg, var(--app-emotion-mystery), var(--app-future-dusk-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-emotion-wisdom {
+  color: var(--app-emotion-wisdom);
+  background: linear-gradient(135deg, var(--app-emotion-wisdom), var(--app-historical-bronze));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-emotion-elegance {
+  color: var(--app-emotion-elegance);
+  background: linear-gradient(135deg, var(--app-emotion-elegance), var(--app-historical-silver));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-emotion-depth {
+  color: var(--app-emotion-depth);
+  background: linear-gradient(135deg, var(--app-emotion-depth), var(--app-primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Анимированные градиенты */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.app-gradient-animated {
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+}
+
+/* Цветовые переходы */
+.app-color-transition {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.app-color-transition:hover {
+  color: var(--app-mocha-mousse);
+  background-color: var(--app-mocha-mousse-shadow);
+}
+
+/* Текстовые эффекты с цветами */
+.app-text-mocha {
+  background: var(--app-mocha-mousse-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+
+.app-text-gradient-complex {
+  background: var(--app-gradient-complex-2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+/* Цветовые акценты */
+.app-accent-mocha {
+  border-left: 4px solid var(--app-mocha-mousse);
+  padding-left: var(--app-space-md);
+  background: linear-gradient(90deg, var(--app-mocha-mousse-shadow), transparent);
+}
+
+.app-accent-emotion {
+  border-left: 4px solid var(--app-emotion-wisdom);
+  padding-left: var(--app-space-md);
+  background: linear-gradient(90deg, var(--app-mocha-mousse-shadow), transparent);
+}
+
+/* Цветовые тени */
+.app-shadow-mocha {
+  box-shadow: 0 4px 20px var(--app-mocha-mousse-shadow);
+}
+
+.app-shadow-complex {
+  box-shadow: 
+    0 4px 20px var(--app-mocha-mousse-shadow),
+    0 8px 40px var(--app-future-dusk-shadow),
+    0 12px 60px var(--app-primary-shadow);
+}
+
+/* ===== MOBILE-FIRST АДАПТИВНАЯ СИСТЕМА ===== */
+
+/* Базовые стили для мобильных (до 480px) */
+.mobile-h1 {
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-tight);
+}
+
+.mobile-h2 {
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-snug);
+}
+
+.mobile-h3 {
+  font-size: var(--font-size-lg);
+}
+
+.mobile-body {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.mobile-quote {
+  font-size: var(--font-size-lg);
+  padding: var(--app-space-md) var(--app-space-lg);
+}
+
+/* Планшеты (480px - 768px) */
+@media (min-width: 480px) {
+  .mobile-h1 {
+    font-size: var(--font-size-4xl);
+  }
+  
+  .mobile-h2 {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .mobile-h3 {
+    font-size: var(--font-size-xl);
+  }
+  
+  .mobile-body {
+    font-size: var(--font-size-base);
+  }
+  
+  .mobile-quote {
+    font-size: var(--font-size-xl);
+    padding: var(--app-space-lg) var(--app-space-xl);
+  }
+}
+
+/* Десктопы (768px+) */
+@media (min-width: 768px) {
+  .mobile-h1 {
+    font-size: var(--font-size-6xl);
+    line-height: var(--line-height-tight);
+  }
+  
+  .mobile-h2 {
+    font-size: var(--font-size-4xl);
+    line-height: var(--line-height-snug);
+  }
+  
+  .mobile-h3 {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .mobile-body {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  .mobile-quote {
+    font-size: var(--font-size-2xl);
+    padding: var(--app-space-xl) var(--app-space-2xl);
+  }
+}
+
+/* ===== MOBILE-FIRST УТИЛИТЫ ===== */
+
+/* Скрытие на мобильных */
+.mobile-hidden {
+  display: none;
+}
+
+/* Показ только на мобильных */
+.mobile-only {
+  display: block;
+}
+
+/* Адаптивные отступы */
+.mobile-padding {
+  padding: var(--app-space-sm);
+}
+
+.mobile-margin {
+  margin: var(--app-space-sm);
+}
+
+/* Адаптивные размеры кнопок */
+.mobile-button {
+  min-height: 44px; /* Минимальный размер для касания */
+  padding: var(--app-space-md) var(--app-space-lg);
+  font-size: var(--font-size-base);
+}
+
+/* Адаптивные карточки */
+.mobile-card {
+  margin-bottom: var(--app-space-md);
+  border-radius: var(--app-radius-lg);
+  padding: var(--app-space-md);
+}
+
+@media (min-width: 480px) {
+  .mobile-card {
+    padding: var(--app-space-lg);
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-card {
+    padding: var(--app-space-xl);
+  }
+}
+
+
+/* Адаптивные медиа-запросы */
+@media (min-width: 480px) {
+  .mobile-hidden {
+    display: block;
+  }
+  
+  .mobile-only {
+    display: none;
+  }
+  
+  .mobile-padding {
+    padding: var(--app-space-lg);
+  }
+  
+  .mobile-margin {
+    margin: var(--app-space-lg);
+  }
+}
+
+
+/* ===== TOUCH-FRIENDLY ЭЛЕМЕНТЫ ===== */
+
+/* Минимальные размеры для касания */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Увеличенные области касания */
+.touch-area {
+  padding: var(--app-space-sm);
+  margin: calc(-1 * var(--app-space-sm));
+}
+
+/* Адаптивные иконки */
+.mobile-icon {
+  width: 24px;
+  height: 24px;
+}
+
+@media (min-width: 768px) {
+  .mobile-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ===== МОБИЛЬНАЯ ПРОИЗВОДИТЕЛЬНОСТЬ ===== */
+
+/* Отключение анимаций на слабых устройствах */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-animation {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Оптимизация для мобильных */
+.mobile-optimized {
+  will-change: auto;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ===== МОБИЛЬНЫЕ БРЕЙКПОИНТЫ ===== */
+
+/* Очень маленькие экраны (до 320px) */
+@media (max-width: 320px) {
+  .mobile-h1 {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .mobile-h2 {
+    font-size: var(--font-size-xl);
+  }
+  
+  .mobile-padding {
+    padding: var(--app-space-xs);
+  }
+}
+
+/* Маленькие экраны (320px - 480px) */
+@media (min-width: 320px) and (max-width: 480px) {
+  .mobile-h1 {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .mobile-h2 {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* Средние экраны (480px - 768px) */
+@media (min-width: 480px) and (max-width: 768px) {
+  .mobile-h1 {
+    font-size: var(--font-size-4xl);
+  }
+  
+  .mobile-h2 {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+/* Большие экраны (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .mobile-h1 {
+    font-size: var(--font-size-5xl);
+  }
+  
+  .mobile-h2 {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+/* Очень большие экраны (1024px+) */
+@media (min-width: 1024px) {
+  .mobile-h1 {
+    font-size: var(--font-size-6xl);
+  }
+  
+  .mobile-h2 {
+    font-size: var(--font-size-5xl);
+  }
+}
+
+/* ===== МОБИЛЬНЫЕ ОТСТУПЫ ===== */
+
+/* Отступ снизу для мобильной навигации */
+.mobile-content {
+  padding-bottom: 0; /* Убираем padding */
+  margin-bottom: 0; /* Убираем margin */
+}
+
+@media (min-width: 768px) {
+  .mobile-content {
+    padding-bottom: 0; /* Убираем padding на десктопе */
+    margin-bottom: 0;
+  }
+}
+
+/* Адаптивные контейнеры */
+.mobile-container {
+  padding: var(--app-space-md);
+  max-width: 100%;
+  margin: 0;
+}
+
+@media (min-width: 480px) {
+  .mobile-container {
+    padding: var(--app-space-lg);
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-container {
+    padding: var(--app-space-xl);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+/* Дополнительные отступы для мобильных */
+.mobile-padding-extra {
+  padding: var(--app-space-lg);
+}
+
+@media (min-width: 480px) {
+  .mobile-padding-extra {
+    padding: var(--app-space-xl);
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-padding-extra {
+    padding: var(--app-space-2xl);
+  }
+}
+
+/* Отступы для текстовых блоков */
+.mobile-text-padding {
+  padding: var(--app-space-md) var(--app-space-lg);
+}
+
+@media (min-width: 480px) {
+  .mobile-text-padding {
+    padding: var(--app-space-lg) var(--app-space-xl);
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-text-padding {
+    padding: var(--app-space-xl) var(--app-space-2xl);
+  }
+}

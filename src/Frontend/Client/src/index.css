@@ -1,0 +1,146 @@
+/* ===== СОВРЕМЕННЫЕ СТИЛИ ПРИЛОЖЕНИЯ ===== */
+/* Базовые стили перенесены в typography.css */
+
+/* ===== СОВРЕМЕННЫЕ КНОПКИ ===== */
+.app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--app-space-sm);
+  padding: var(--app-space-md) var(--app-space-xl);
+  border: none;
+  border-radius: var(--app-radius-lg);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  transition: var(--app-transition);
+  min-width: 120px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--app-shadow-sm);
+  letter-spacing: 0.025em;
+}
+
+.app-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: var(--app-shadow-sm) !important;
+}
+
+.app-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--app-shadow-lg);
+}
+
+.app-btn:not(:disabled):active {
+  transform: translateY(0);
+  box-shadow: var(--app-shadow-sm);
+}
+
+.app-btn-primary {
+  background: var(--app-primary-gradient);
+  color: var(--app-text-white);
+  border: 1px solid transparent;
+}
+
+.app-btn-primary:hover:not(:disabled) {
+  box-shadow: var(--app-shadow-lg), 0 0 20px var(--app-primary-shadow);
+}
+
+.app-btn-secondary {
+  background: var(--app-bg-primary);
+  color: var(--app-text-primary);
+  border: 2px solid var(--app-border-medium);
+}
+
+.app-btn-secondary:hover:not(:disabled) {
+  background: var(--app-bg-secondary);
+  border-color: var(--app-primary);
+  color: var(--app-primary);
+}
+
+.app-btn-success {
+  background: var(--app-success-gradient);
+  color: var(--app-text-white);
+  border: 1px solid transparent;
+}
+
+.app-btn-success:hover:not(:disabled) {
+  box-shadow: var(--app-shadow-lg), 0 0 20px var(--app-success-shadow);
+}
+
+.app-btn-danger {
+  background: var(--app-danger-gradient);
+  color: var(--app-text-white);
+  border: 1px solid transparent;
+}
+
+.app-btn-danger:hover:not(:disabled) {
+  box-shadow: var(--app-shadow-lg), 0 0 20px var(--app-danger-shadow);
+}
+
+.app-btn-warning {
+  background: var(--app-warning-gradient);
+  color: var(--app-text-white);
+  border: 1px solid transparent;
+}
+
+.app-btn-warning:hover:not(:disabled) {
+  box-shadow: var(--app-shadow-lg), 0 0 20px var(--app-warning-shadow);
+}
+
+.app-btn-info {
+  background: var(--app-info-gradient);
+  color: var(--app-text-white);
+  border: 1px solid transparent;
+}
+
+.app-btn-info:hover:not(:disabled) {
+  box-shadow: var(--app-shadow-lg), 0 0 20px var(--app-info-shadow);
+}
+
+/* ===== РАЗМЕРЫ КНОПОК ===== */
+.app-btn-sm {
+  padding: var(--app-space-sm) var(--app-space-md);
+  font-size: 0.875rem;
+  min-width: 80px;
+  border-radius: var(--app-radius-md);
+}
+
+.app-btn-lg {
+  padding: var(--app-space-lg) var(--app-space-2xl);
+  font-size: 1.125rem;
+  min-width: 160px;
+  border-radius: var(--app-radius-xl);
+}
+
+.app-btn-xl {
+  padding: var(--app-space-xl) var(--app-space-3xl);
+  font-size: 1.25rem;
+  min-width: 200px;
+  border-radius: var(--app-radius-2xl);
+}
+
+/* ===== КНОПКИ С ИКОНКАМИ ===== */
+.app-btn-icon {
+  padding: var(--app-space-md);
+  min-width: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--app-radius-full);
+}
+
+.app-btn-icon.app-btn-sm {
+  width: 36px;
+  height: 36px;
+  padding: var(--app-space-sm);
+}
+
+.app-btn-icon.app-btn-lg {
+  width: 60px;
+  height: 60px;
+  padding: var(--app-space-lg);
+}

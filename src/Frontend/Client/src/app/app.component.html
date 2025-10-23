@@ -1,0 +1,143 @@
+    <div class="app-header history-hero watercolor brush-stroke">
+      <div class="hero-background">
+        <div class="hero-particles"></div>
+        <div class="hero-timeline"></div>
+      </div>
+  <div class="app-container hero-content mobile-padding-extra">
+    <div class="hero-text mobile-text-padding">
+          <h1 class="app-title history-title experimental-title experimental-huge experimental-glow app-text-gradient-complex sketch mobile-h1">
+            <span class="title-line-1 app-emotion-nostalgia">История</span>
+            <span class="title-line-2 app-emotion-wisdom">Людей</span>
+          </h1>
+          <p class="app-subtitle history-subtitle experimental-subtitle experimental-text app-emotion-elegance mobile-body">
+            Откройте удивительные истории тех, кто изменил мир с помощью литературы
+          </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">100</span>
+          <span class="stat-label">Писателей</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">1000</span>
+          <span class="stat-label">Произведений</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">50</span>
+          <span class="stat-label">Критиков</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">∞</span>
+          <span class="stat-label">Вдохновения</span>
+        </div>
+      </div>
+    </div>
+        <div class="hero-visual">
+          <div class="floating-portraits">
+            <div class="portrait-frame frame-1" data-3d="true">
+              <div class="portrait-3d">
+                <div class="portrait-front">👨‍💼</div>
+                <div class="portrait-back"></div>
+              </div>
+              <div class="portrait-overlay">
+                <div class="portrait-info">
+                  <div class="portrait-year">2024</div>
+                  <div class="portrait-title">Истории</div>
+                  <div class="portrait-subtitle">Людей</div>
+                </div>
+              </div>
+            </div>
+        <div class="portrait-frame frame-2" data-3d="true">
+          <div class="portrait-3d">
+            <div class="portrait-front">👨‍🎨</div>
+            <div class="portrait-back"></div>
+          </div>
+          <div class="portrait-overlay">
+            <div class="portrait-info">
+              <div class="portrait-year">∞</div>
+              <div class="portrait-title">Вдохновение</div>
+              <div class="portrait-subtitle">Безгранично</div>
+            </div>
+          </div>
+        </div>
+        <div class="portrait-frame frame-3" data-3d="true">
+          <div class="portrait-3d">
+            <div class="portrait-front">👩‍🔬</div>
+            <div class="portrait-back"></div>
+          </div>
+          <div class="portrait-overlay">
+            <div class="portrait-info">
+              <div class="portrait-year">★</div>
+              <div class="portrait-title">Легенды</div>
+              <div class="portrait-subtitle">Навсегда</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-3d-elements">
+        <div class="floating-book book-1"></div>
+        <div class="floating-book book-2"></div>
+        <div class="floating-quill"></div>
+      </div>
+    </div>
+  </div>
+      <div class="scroll-indicator">
+    <div class="scroll-text">Погрузитесь в истории</div>
+    <div class="scroll-arrow">↓</div>
+  </div>
+  
+      <!-- Переключатель темы -->
+      <div class="theme-toggle">
+        <button class="theme-btn" (click)="toggleTheme()" [attr.aria-label]="isDarkTheme ? 'Переключить на светлую тему' : 'Переключить на темную тему'">
+          <div class="theme-icon">
+            <span class="sun-icon" [class.active]="!isDarkTheme">☀️</span>
+            <span class="moon-icon" [class.active]="isDarkTheme">🌙</span>
+          </div>
+        </button>
+      </div>
+
+</div>
+
+
+
+    <main class="app-main-content scroll-storytelling mobile-content">
+      <!-- Секция 1: Введение -->
+      <div class="scroll-section pastel mobile-padding-extra">
+    <div class="scroll-content mobile-text-padding">
+          <h2 class="scroll-title experimental-title experimental-large app-emotion-nostalgia">Откройте Истории</h2>
+          <p class="scroll-text experimental-text app-emotion-elegance">
+            Каждый человек - это уникальная история, полная открытий, достижений и вдохновения. 
+            Погрузитесь в мир великих личностей и откройте для себя удивительные судьбы.
+          </p>
+      <div class="scroll-visual scroll-visual-1"></div>
+    </div>
+  </div>
+
+      <!-- Секция 2: Эпохи -->
+      <div class="scroll-section pencil-shading mobile-padding-extra">
+    <div class="scroll-content mobile-text-padding">
+          <h2 class="scroll-title experimental-title experimental-large app-emotion-mystery">Сквозь Эпохи</h2>
+          <p class="scroll-text experimental-text app-emotion-elegance">
+            От древних времен до современности - каждая эпоха подарила миру выдающихся людей, 
+            чьи идеи и достижения изменили ход истории навсегда.
+          </p>
+      <div class="scroll-visual scroll-visual-2"></div>
+    </div>
+  </div>
+
+      <!-- Секция 3: Вдохновение -->
+      <div class="scroll-section charcoal mobile-padding-extra">
+    <div class="scroll-content mobile-text-padding">
+          <h2 class="scroll-title experimental-title experimental-large app-emotion-wisdom">Бесконечное Вдохновение</h2>
+          <p class="scroll-text experimental-text app-emotion-elegance">
+            Истории великих людей учат нас мечтать, стремиться к цели и никогда не сдаваться. 
+            Каждая биография - это источник мудрости и мотивации для новых свершений.
+          </p>
+      <div class="scroll-visual scroll-visual-3"></div>
+    </div>
+  </div>
+
+  <!-- Основной контент -->
+  <div class="app-container">
+    <router-outlet></router-outlet>
+  </div>
+</main>

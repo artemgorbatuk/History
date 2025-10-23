@@ -1,0 +1,1067 @@
+/* ===== HERO-СЕКЦИЯ ДЛЯ ИСТОРИИ ЛЮДЕЙ ===== */
+.history-hero {
+  background: var(--app-gradient-complex-1);
+  color: var(--app-text-white);
+  padding: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: none;
+}
+
+/* Интерактивный фон с движением курсора */
+.history-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(150, 114, 89, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(45, 27, 105, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.history-hero:hover::before {
+  background: 
+    radial-gradient(circle at 30% 70%, rgba(150, 114, 89, 0.25) 0%, transparent 60%),
+    radial-gradient(circle at 70% 30%, rgba(45, 27, 105, 0.3) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.2) 0%, transparent 60%);
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.hero-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(192, 192, 192, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(45, 27, 105, 0.3) 0%, transparent 50%);
+  animation: particles-float 20s ease-in-out infinite;
+}
+
+.hero-timeline {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--app-historical-gold) 20%, 
+    var(--app-historical-silver) 50%, 
+    var(--app-historical-gold) 80%, 
+    transparent 100%);
+  transform: translateY(-50%);
+  animation: timeline-pulse 3s ease-in-out infinite;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--app-space-3xl);
+  align-items: center;
+  min-height: 100vh;
+  padding: var(--app-space-3xl) 0;
+}
+
+.hero-text {
+  text-align: left;
+  padding: var(--app-space-lg);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+}
+
+@media (min-width: 480px) {
+  .hero-text {
+    padding: var(--app-space-xl);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-text {
+    padding: var(--app-space-2xl);
+  }
+}
+
+.history-title {
+  margin: 0 0 var(--app-space-xl) 0;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  position: relative;
+  z-index: 11;
+}
+
+.title-line-1 {
+  display: block;
+  color: #1a1a2e;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.title-line-2 {
+  display: block;
+  color: #1a1a2e;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.history-subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0 0 var(--app-space-2xl) 0;
+  color: #1a1a2e;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.2);
+  animation: subtitle-fade-in 1s ease-out 0.6s both;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.2));
+}
+
+.hero-stats {
+  display: flex;
+  gap: var(--app-space-2xl);
+  animation: stats-fade-in 1s ease-out 0.9s both;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--app-historical-gold);
+  line-height: 1;
+  margin-bottom: var(--app-space-sm);
+}
+
+.stat-label {
+  display: block;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: 500;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hero-visual {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-portraits {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.portrait-frame {
+  position: absolute;
+  width: 140px;
+  height: 180px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.1), 
+    rgba(255, 255, 255, 0.05)
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  animation: portrait-float 8s ease-in-out infinite;
+  transform-style: preserve-3d;
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.portrait-frame.frame-1 {
+  animation: portrait-float 6s ease-in-out infinite;
+  animation-delay: 0s;
+}
+
+.portrait-frame.frame-2 {
+  animation: portrait-float 7s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.portrait-frame.frame-3 {
+  animation: portrait-float 8s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.portrait-frame:hover {
+  transform: rotateY(20deg) rotateX(10deg) scale(1.1) translateZ(20px);
+  box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.3),
+    0 15px 50px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.2), 
+    rgba(255, 255, 255, 0.1)
+  );
+}
+
+.portrait-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.portrait-front,
+.portrait-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.portrait-front {
+  background: linear-gradient(135deg, 
+    var(--app-future-dusk) 0%, 
+    var(--app-primary) 50%, 
+    var(--app-historical-gold) 100%
+  );
+  color: var(--app-text-white);
+  font-size: 4rem;
+  font-weight: 300;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  position: relative;
+}
+
+.portrait-front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 20%, 
+    rgba(255, 255, 255, 0.3) 0%, 
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+.portrait-back {
+  background: linear-gradient(135deg, 
+    #1a1a2e 0%, 
+    #16213e 30%,
+    #0f3460 70%, 
+    #533483 100%
+  );
+  transform: rotateY(180deg);
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: visible;
+}
+
+.portrait-back::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 70% 80%, 
+    rgba(255, 255, 255, 0.2) 0%, 
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+.portrait-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.portrait-year {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  margin-bottom: 0.5rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  opacity: 1;
+  letter-spacing: 1px;
+}
+
+.portrait-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  margin-bottom: 0.3rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.portrait-subtitle {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.3px;
+  opacity: 0.9;
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+.portrait-frame:hover .portrait-3d {
+  transform: rotateY(180deg) rotateX(5deg);
+}
+
+/* Альтернативный подход - показываем текст всегда */
+.portrait-frame .portrait-back {
+  transform: rotateY(0deg);
+}
+
+.portrait-frame:hover .portrait-back {
+  transform: rotateY(0deg);
+}
+
+/* Overlay для текста */
+.portrait-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(26, 26, 46, 0.9) 0%, 
+    rgba(22, 33, 62, 0.9) 30%,
+    rgba(15, 52, 96, 0.9) 70%, 
+    rgba(83, 52, 131, 0.9) 100%
+  );
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 5;
+  pointer-events: none;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.portrait-frame:hover .portrait-overlay {
+  opacity: 1;
+}
+
+.portrait-frame:active .portrait-3d {
+  transform: rotateY(180deg) rotateX(10deg) scale(0.95);
+}
+
+.hero-3d-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-book {
+  position: absolute;
+  width: 40px;
+  height: 60px;
+  background: var(--app-future-dusk-gradient);
+  border-radius: 4px;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: book-float 8s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.floating-book::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.2) 50%, 
+    transparent 100%);
+  animation: book-shine 3s ease-in-out infinite;
+}
+
+.book-1 {
+  top: 20%;
+  right: 10%;
+  animation-delay: 0s;
+  transform: rotateY(15deg) rotateX(10deg);
+}
+
+.book-2 {
+  bottom: 30%;
+  left: 5%;
+  animation-delay: 2s;
+  transform: rotateY(-15deg) rotateX(-10deg);
+}
+
+.floating-quill {
+  position: absolute;
+  top: 40%;
+  right: 30%;
+  width: 4px;
+  height: 40px;
+  background: var(--app-historical-gold);
+  border-radius: 2px;
+  animation: quill-float 4s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.floating-quill::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 8px;
+  height: 8px;
+  background: var(--app-historical-gold);
+  border-radius: 50%;
+}
+
+.floating-quill::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -1px;
+  width: 6px;
+  height: 12px;
+  background: var(--app-historical-gold);
+  border-radius: 0 0 3px 3px;
+}
+
+.frame-1 {
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+  background: linear-gradient(135deg, var(--app-vintage-paper) 0%, #f0e6d2 100%);
+}
+
+.frame-2 {
+  top: 50%;
+  right: 20%;
+  animation-delay: 2s;
+  background: linear-gradient(135deg, #f0e6d2 0%, var(--app-vintage-paper) 100%);
+}
+
+.frame-3 {
+  bottom: 20%;
+  left: 30%;
+  animation-delay: 4s;
+  background: linear-gradient(135deg, var(--app-vintage-paper) 0%, #e8dcc0 100%);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: var(--app-space-2xl);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 3;
+  animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+.scroll-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.8;
+  margin-bottom: var(--app-space-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.scroll-arrow {
+  font-size: 1.5rem;
+  color: var(--app-historical-gold);
+}
+
+.app-main-content {
+  padding: 0; /* Убираем padding */
+  min-height: calc(100vh - 200px);
+  background: var(--app-bg-light);
+  position: relative;
+}
+
+.app-main-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(180deg, rgba(45, 27, 105, 0.05) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes particles-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+@keyframes timeline-pulse {
+  0%, 100% { opacity: 0.6; transform: translateY(-50%) scaleX(1); }
+  50% { opacity: 1; transform: translateY(-50%) scaleX(1.1); }
+}
+
+@keyframes title-slide-in {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes subtitle-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 0.95; transform: translateY(0); }
+}
+
+@keyframes stats-fade-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes portrait-float {
+  0%, 100% { 
+    transform: translateY(0) rotate(-1deg) rotateX(0deg) scale(1); 
+  }
+  25% { 
+    transform: translateY(-12px) rotate(2deg) rotateX(3deg) scale(1.02); 
+  }
+  50% { 
+    transform: translateY(-20px) rotate(1deg) rotateX(0deg) scale(1.05); 
+  }
+  75% { 
+    transform: translateY(-12px) rotate(-1deg) rotateX(-3deg) scale(1.02); 
+  }
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+@keyframes book-float {
+  0%, 100% { 
+    transform: rotateY(15deg) rotateX(10deg) translateY(0) rotateZ(0deg); 
+  }
+  50% { 
+    transform: rotateY(25deg) rotateX(15deg) translateY(-20px) rotateZ(5deg); 
+  }
+}
+
+@keyframes quill-float {
+  0%, 100% { 
+    transform: translateY(0) rotate(0deg); 
+  }
+  50% { 
+    transform: translateY(-15px) rotate(10deg); 
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.1;
+  }
+  50% { 
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.3;
+  }
+}
+
+@keyframes rotate-slow {
+  0% { 
+    transform: translate(-50%, -50%) rotate(0deg); 
+  }
+  100% { 
+    transform: translate(-50%, -50%) rotate(360deg); 
+  }
+}
+
+@keyframes breathe {
+  0%, 100% { 
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% { 
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* ===== ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ ===== */
+.theme-toggle {
+  position: fixed;
+  top: var(--app-space-xl);
+  right: var(--app-space-xl);
+  z-index: 1000;
+}
+
+.theme-btn {
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: var(--app-radius-full);
+  background: var(--app-glass-bg);
+  backdrop-filter: var(--app-blur-md);
+  -webkit-backdrop-filter: var(--app-blur-md);
+  box-shadow: var(--app-shadow-lg);
+  cursor: pointer;
+  transition: var(--app-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-btn:hover {
+  transform: scale(1.1);
+  box-shadow: var(--app-shadow-xl);
+}
+
+.theme-icon {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sun-icon,
+.moon-icon {
+  position: absolute;
+  font-size: 1.5rem;
+  transition: var(--app-transition);
+  opacity: 0.5;
+}
+
+.sun-icon.active,
+.moon-icon.active {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.sun-icon {
+  transform: rotate(0deg);
+}
+
+    .moon-icon {
+      transform: rotate(180deg);
+    }
+
+
+/* ===== СКРОЛЛИТЕЛЛИНГ ===== */
+.scroll-storytelling {
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: var(--app-space-3xl) 0;
+}
+
+.scroll-content {
+  max-width: 800px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.scroll-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  margin-bottom: var(--app-space-xl);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.scroll-title.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-text {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  line-height: 1.6;
+  margin-bottom: var(--app-space-2xl);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease 0.2s;
+}
+
+.scroll-text.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-visual {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  opacity: 0;
+  transition: all 1s ease 0.4s;
+}
+
+.scroll-visual.visible {
+  opacity: 0.1;
+}
+
+.scroll-visual-1 {
+  background: radial-gradient(circle, var(--app-future-dusk) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.scroll-visual-2 {
+  background: linear-gradient(45deg, var(--app-historical-gold), var(--app-historical-silver));
+  border-radius: 20px;
+  animation: rotate-slow 20s linear infinite;
+}
+
+.scroll-visual-3 {
+  background: var(--app-future-dusk-gradient);
+  border-radius: 50%;
+  animation: breathe 6s ease-in-out infinite;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--app-space-xl);
+  }
+  
+  .hero-stats {
+    justify-content: center;
+    gap: var(--app-space-xl);
+  }
+  
+  .floating-portraits {
+    height: 300px;
+  }
+  
+  .portrait-frame {
+    width: 100px;
+    height: 130px;
+  }
+  
+  .portrait-front {
+    font-size: 2.5rem;
+  }
+  
+  .portrait-back {
+    font-size: 1.2rem;
+  }
+  
+  .portrait-year {
+    font-size: 1.8rem;
+  }
+  
+  .portrait-title {
+    font-size: 1.1rem;
+  }
+  
+  .portrait-subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .portrait-year,
+  .portrait-title,
+  .portrait-subtitle {
+    margin-left: 0.75rem;
+    margin-right: 0.75rem;
+  }
+  
+}
+
+/* ===== НЕОЖИДАННЫЕ АНИМАЦИИ ФОНА ===== */
+
+/* Анимация частиц при движении курсора */
+.hero-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-particles::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--app-historical-gold);
+  border-radius: 50%;
+  animation: particleFloat1 8s ease-in-out infinite;
+  top: 20%;
+  left: 10%;
+}
+
+.hero-particles::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--app-future-dusk-light);
+  border-radius: 50%;
+  animation: particleFloat2 10s ease-in-out infinite;
+  top: 60%;
+  right: 15%;
+}
+
+@keyframes particleFloat1 {
+  0%, 100% { 
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.3;
+  }
+  25% { 
+    transform: translateY(-20px) translateX(10px) scale(1.2);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: translateY(-10px) translateX(20px) scale(0.8);
+    opacity: 0.5;
+  }
+  75% { 
+    transform: translateY(-30px) translateX(5px) scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes particleFloat2 {
+  0%, 100% { 
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.2;
+  }
+  33% { 
+    transform: translateY(-15px) translateX(-10px) scale(1.3);
+    opacity: 0.6;
+  }
+  66% { 
+    transform: translateY(-25px) translateX(15px) scale(0.9);
+    opacity: 0.4;
+  }
+}
+
+/* Анимация фона при скролле */
+.scroll-storytelling {
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-storytelling::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(45, 27, 105, 0.08) 0%, transparent 30%),
+    radial-gradient(circle at 50% 50%, rgba(26, 26, 46, 0.03) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -1;
+  transition: all 0.5s ease;
+}
+
+/* Анимация при наведении на карточки */
+.story-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.story-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(212, 175, 55, 0.1) 90deg,
+    transparent 180deg,
+    rgba(45, 27, 105, 0.1) 270deg,
+    transparent 360deg
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.story-card:hover::before {
+  opacity: 1;
+  animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Анимация волн при скролле */
+.scroll-section {
+  position: relative;
+}
+
+.scroll-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.1) 50%,
+    transparent 100%
+  );
+  animation: wave 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes wave {
+  0%, 100% { 
+    transform: translateX(-100%) scaleX(1);
+    opacity: 0;
+  }
+  50% { 
+    transform: translateX(0%) scaleX(1.2);
+    opacity: 0.3;
+  }
+}
+
+/* Анимация градиентов при движении мыши */
+.history-hero {
+  background-attachment: fixed;
+  background-size: 120% 120%;
+  transition: background-position 0.3s ease;
+}
+
+.history-hero:hover {
+  background-position: 80% 20%;
+}
+
+/* Анимация текста при появлении */
+.experimental-title {
+  /* animation: titleReveal 1s ease-out; */
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+@keyframes titleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    filter: blur(5px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(15px) scale(0.98);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Анимация подзаголовка */
+.experimental-subtitle {
+  animation: subtitleReveal 1.2s ease-out 0.3s both;
+}
+
+@keyframes subtitleReveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}

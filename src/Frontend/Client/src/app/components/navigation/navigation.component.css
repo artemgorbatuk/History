@@ -1,0 +1,98 @@
+/* ===== СОВРЕМЕННАЯ НАВИГАЦИЯ ===== */
+.app-nav {
+  background: var(--app-glass-bg-weak);
+  backdrop-filter: var(--app-blur-lg);
+  -webkit-backdrop-filter: var(--app-blur-lg);
+  border-bottom: 1px solid var(--app-glass-border);
+  padding: var(--app-space-lg) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 16px var(--app-glass-shadow);
+  transition: var(--app-transition);
+}
+
+.app-nav:hover {
+  background: var(--app-glass-bg);
+  border-bottom-color: var(--app-glass-border-strong);
+  box-shadow: 0 6px 20px var(--app-glass-shadow-strong);
+}
+
+.app-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--app-space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.app-nav-item {
+  margin: 0;
+}
+
+.app-nav-link {
+  text-decoration: none;
+  color: var(--app-text-secondary);
+  padding: var(--app-space-md) var(--app-space-xl);
+  border-radius: var(--app-radius-lg);
+  transition: var(--app-transition);
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-sm);
+}
+
+.app-nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--app-primary-gradient);
+  transition: var(--app-transition);
+  z-index: -1;
+}
+
+.app-nav-link:hover {
+  color: var(--app-text-white);
+  transform: translateY(-2px);
+  box-shadow: var(--app-shadow-md);
+}
+
+.app-nav-link:hover::before {
+  left: 0;
+}
+
+.app-active {
+  background: var(--app-primary-gradient);
+  color: var(--app-text-white);
+  box-shadow: var(--app-shadow-md);
+  transform: translateY(-1px);
+}
+
+.app-active::before {
+  left: 0;
+}
+
+.app-active:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--app-shadow-lg);
+}
+
+/* ===== АДАПТИВНАЯ НАВИГАЦИЯ ===== */
+@media (max-width: 768px) {
+  .app-nav-list {
+    flex-direction: column;
+    gap: var(--app-space-xs);
+  }
+  
+  .app-nav-link {
+    padding: var(--app-space-sm) var(--app-space-lg);
+    font-size: 0.9rem;
+  }
+}

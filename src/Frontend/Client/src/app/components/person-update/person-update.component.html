@@ -1,0 +1,179 @@
+<!-- Loading State -->
+<div *ngIf="loading" class="form-loading">
+  <div class="loading-content">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">Загрузка данных...</p>
+  </div>
+</div>
+
+<!-- Error State -->
+<div *ngIf="error" class="form-error-state">
+  <div class="error-content">
+    <span class="error-icon">⚠️</span>
+    <h3 class="error-title">Ошибка загрузки</h3>
+    <p class="error-text">{{ error }}</p>
+    <a routerLink="/persons" class="action-btn secondary-btn">
+      <span class="btn-icon">←</span>
+      <span class="btn-text">Вернуться к списку</span>
+    </a>
+  </div>
+</div>
+
+<!-- Main Form -->
+<div *ngIf="!loading && !error && person" class="person-form-container">
+  <!-- Header -->
+  <div class="form-header">
+    <div class="form-header-content">
+      <h1 class="form-title experimental-title experimental-large app-text-gradient-complex">
+        <span class="title-accent app-emotion-nostalgia">Редактирование</span>
+        <span class="title-main app-emotion-wisdom">{{ person.name }}</span>
+      </h1>
+      <p class="form-subtitle experimental-subtitle app-emotion-elegance">
+        Обновите информацию о выдающейся личности
+      </p>
+    </div>
+  </div>
+
+  <!-- Form Card -->
+  <div class="form-card glassmorphism-card">
+    <form (ngSubmit)="onSubmit()" #personForm="ngForm" class="modern-form">
+      
+      <!-- Basic Info Section -->
+      <div class="form-section">
+        <h3 class="section-title">Основная информация</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name" class="form-label">
+              <span class="label-icon">👤</span>
+              Имя *
+            </label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              [(ngModel)]="person.name" 
+              required 
+              class="form-input glassmorphism-input"
+              placeholder="Введите полное имя персоны"
+              aria-describedby="name-help">
+            <div id="name-help" class="form-help">Обязательное поле для ввода имени</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="birthPlace" class="form-label">
+              <span class="label-icon">🌍</span>
+              Место рождения
+            </label>
+            <input 
+              type="text" 
+              id="birthPlace" 
+              name="birthPlace" 
+              [(ngModel)]="person.birthPlace" 
+              class="form-input glassmorphism-input"
+              placeholder="Город, страна">
+          </div>
+        </div>
+      </div>
+
+      <!-- Dates Section -->
+      <div class="form-section">
+        <h3 class="section-title">Даты жизни</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="birthDate" class="form-label">
+              <span class="label-icon">📅</span>
+              Дата рождения
+            </label>
+            <input 
+              type="date" 
+              id="birthDate" 
+              name="birthDate" 
+              [(ngModel)]="person.birthDate" 
+              class="form-input glassmorphism-input">
+          </div>
+          
+          <div class="form-group">
+            <label for="deathDate" class="form-label">
+              <span class="label-icon">⚰️</span>
+              Дата смерти
+            </label>
+            <input 
+              type="date" 
+              id="deathDate" 
+              name="deathDate" 
+              [(ngModel)]="person.deathDate" 
+              class="form-input glassmorphism-input">
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Section -->
+      <div class="form-section">
+        <h3 class="section-title">Содержание</h3>
+        
+        <div class="form-group">
+          <label for="biography" class="form-label">
+            <span class="label-icon">📖</span>
+            Биография
+          </label>
+          <textarea 
+            id="biography" 
+            name="biography" 
+            [(ngModel)]="person.biography" 
+            class="form-textarea glassmorphism-textarea"
+            placeholder="Расскажите историю жизни этой выдающейся личности..."
+            rows="6"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="photoUrl" class="form-label">
+            <span class="label-icon">🖼️</span>
+            URL фотографии
+          </label>
+          <input 
+            type="url" 
+            id="photoUrl" 
+            name="photoUrl" 
+            [(ngModel)]="person.photoUrl" 
+            class="form-input glassmorphism-input"
+            placeholder="https://example.com/photo.jpg">
+          <div class="form-help">Ссылка на изображение персоны</div>
+        </div>
+      </div>
+
+      <!-- Error Display -->
+      <div *ngIf="saveError" class="form-error">
+        <div class="error-content">
+          <span class="error-icon">⚠️</span>
+          <span class="error-text">{{ saveError }}</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="action-btn primary-btn"
+          [disabled]="!personForm.form.valid || saving">
+          <span class="btn-icon" *ngIf="saving">⏳</span>
+          <span class="btn-icon" *ngIf="!saving">💾</span>
+          <span class="btn-text">{{ saving ? 'Сохранение...' : 'Сохранить изменения' }}</span>
+        </button>
+        
+        <a [routerLink]="['/persons', person.id]" class="action-btn secondary-btn">
+          <span class="btn-icon">👁️</span>
+          <span class="btn-text">Просмотр</span>
+        </a>
+        
+        <a routerLink="/persons" class="action-btn tertiary-btn">
+          <span class="btn-icon">←</span>
+          <span class="btn-text">К списку</span>
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

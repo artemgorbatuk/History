@@ -1,0 +1,68 @@
+@WebApi_HostAddress = http://localhost:5000
+
+### Получить список всех персон
+GET {{WebApi_HostAddress}}/api/person
+Accept: application/json
+
+###
+
+### Получить форму для создания новой персоны
+GET {{WebApi_HostAddress}}/api/person/create
+Accept: application/json
+
+###
+
+### Создать новую персону
+POST {{WebApi_HostAddress}}/api/person
+Content-Type: application/json
+
+{
+  "name": "Александр Пушкин",
+  "birthDate": "1799-06-06",
+  "deathDate": "1837-02-10",
+  "birthPlace": "Москва",
+  "biography": "Русский поэт, драматург и прозаик",
+  "photoUrl": "pushkin.jpg"
+}
+
+###
+
+### Получить информацию о персоне по ID
+GET {{WebApi_HostAddress}}/api/person/1
+Accept: application/json
+
+###
+
+### Получить форму для редактирования персоны
+GET {{WebApi_HostAddress}}/api/person/1/update
+Accept: application/json
+
+###
+
+### Обновить персону
+PUT {{WebApi_HostAddress}}/api/person/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Александр Сергеевич Пушкин",
+  "birthDate": "1799-06-06",
+  "deathDate": "1837-02-10",
+  "birthPlace": "Москва",
+  "biography": "Русский поэт, драматург и прозаик, заложивший основы русского реалистического направления",
+  "photoUrl": "pushkin.jpg"
+}
+
+###
+
+### Получить форму для удаления персоны
+GET {{WebApi_HostAddress}}/api/person/1/delete
+Accept: application/json
+
+###
+
+### Удалить персону
+DELETE {{WebApi_HostAddress}}/api/person/1
+Accept: application/json
+
+###
